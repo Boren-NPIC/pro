@@ -1,0 +1,36 @@
+name: Build Windows Installer (.exe)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install and build web bundle
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install desktop dependencies & build Windows NSIS installer
+        working-directory: desktop
+        run: |
+          npm install
+          npm run build:win
+
+      - name: Upload Windows .exe installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ClearLedger-Windows-Installer
+          path: desktop/release/*.exe

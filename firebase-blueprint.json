@@ -1,0 +1,222 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private profile, currency, exchange rate, salary schedule, and notification preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 254 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "currency": { "type": "string", "enum": ["USD", "KHR"] },
+        "exchangeRate": { "type": "number" },
+        "language": { "type": "string", "enum": ["en", "km"] },
+        "theme": { "type": "string", "enum": ["system", "light", "dark"] },
+        "salaryAmountMinor": { "type": "number" },
+        "salaryCurrency": { "type": "string", "enum": ["USD", "KHR"] },
+        "salaryDay": { "type": "number" },
+        "autoGenerateSalary": { "type": "boolean" },
+        "notifyBudgetAlerts": { "type": "boolean" },
+        "notifyBillReminders": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid", "email", "displayName", "currency", "exchangeRate", "language", "theme",
+        "salaryAmountMinor", "salaryCurrency", "salaryDay", "autoGenerateSalary",
+        "notifyBudgetAlerts", "notifyBillReminders", "createdAt", "updatedAt"
+      ]
+    },
+    "FinancialAccount": {
+      "title": "FinancialAccount",
+      "description": "User's private bank, wallet, savings, or credit account.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "type": { "type": "string", "enum": ["checking", "savings", "cash", "credit", "investment"] },
+        "balanceMinor": { "type": "number" },
+        "khrBalanceMinor": { "type": "number" },
+        "institution": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "type", "balanceMinor", "khrBalanceMinor", "institution", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Private income, expense, or transfer ledger entry with integer minor units and preserved exchange rate.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "accountId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "toAccountId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "type": { "type": "string", "enum": ["income", "expense", "transfer"] },
+        "module": { "type": "string", "enum": ["fuel", "daily", "travel", "bills", "shopping", "salary", "other_income", "savings", "debt", "general"] },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "subCategory": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "amountMinor": { "type": "number" },
+        "currency": { "type": "string", "enum": ["USD", "KHR"] },
+        "exchangeRateUsed": { "type": "number" },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "merchant": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "note": { "type": "string", "minLength": 0, "maxLength": 400 },
+        "paymentMethod": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "quantity": { "type": "number" },
+        "receiptDataUrl": { "type": "string", "minLength": 0, "maxLength": 250000 },
+        "tripId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "accountId", "toAccountId", "type", "module", "category", "subCategory",
+        "amountMinor", "currency", "exchangeRateUsed", "date", "merchant", "note",
+        "paymentMethod", "quantity", "receiptDataUrl", "tripId", "createdAt", "updatedAt"
+      ]
+    },
+    "MonthlyBudget": {
+      "title": "MonthlyBudget",
+      "description": "Monthly budget cap or unlimited flag for overall, fuel, daily, or individual categories.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "month": { "type": "string", "pattern": "^\\d{4}-\\d{2}$" },
+        "scope": { "type": "string", "enum": ["overall", "fuel", "daily", "category"] },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "limitMinor": { "type": "number" },
+        "currency": { "type": "string", "enum": ["USD", "KHR"] },
+        "isUnlimited": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "month", "scope", "category", "limitMinor", "currency", "isUnlimited", "createdAt", "updatedAt"]
+    },
+    "SavingsGoal": {
+      "title": "SavingsGoal",
+      "description": "Personal savings or emergency fund goal.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "targetMinor": { "type": "number" },
+        "currentMinor": { "type": "number" },
+        "currency": { "type": "string", "enum": ["USD", "KHR"] },
+        "targetDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "isEmergencyFund": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "targetMinor", "currentMinor", "currency", "targetDate", "isEmergencyFund", "createdAt", "updatedAt"]
+    },
+    "Trip": {
+      "title": "Trip",
+      "description": "Travel or entertainment event plan with dedicated budget.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "destination": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "startDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "endDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "budgetMinor": { "type": "number" },
+        "currency": { "type": "string", "enum": ["USD", "KHR"] },
+        "notes": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "destination", "startDate", "endDate", "budgetMinor", "currency", "notes", "createdAt", "updatedAt"]
+    },
+    "RecurringBill": {
+      "title": "RecurringBill",
+      "description": "Recurring utility, rent, or subscription bill with due date and paid status.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "category": { "type": "string", "enum": ["Electricity", "Water", "Internet", "Phone", "Rent", "Subscriptions", "Other"] },
+        "amountMinor": { "type": "number" },
+        "currency": { "type": "string", "enum": ["USD", "KHR"] },
+        "dueDay": { "type": "number" },
+        "lastPaidMonth": { "type": "string", "minLength": 0, "maxLength": 7 },
+        "isRecurring": { "type": "boolean" },
+        "notes": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "category", "amountMinor", "currency", "dueDay", "lastPaidMonth", "isRecurring", "notes", "createdAt", "updatedAt"]
+    },
+    "DebtRecord": {
+      "title": "DebtRecord",
+      "description": "Money owed by user or owed to user with payment progress.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "direction": { "type": "string", "enum": ["i_owe", "owed_to_me"] },
+        "personName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "totalMinor": { "type": "number" },
+        "paidMinor": { "type": "number" },
+        "currency": { "type": "string", "enum": ["USD", "KHR"] },
+        "dueDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "status": { "type": "string", "enum": ["unpaid", "partial", "paid"] },
+        "notes": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "direction", "personName", "totalMinor", "paidMinor", "currency", "dueDate", "status", "notes", "createdAt", "updatedAt"]
+    },
+    "DebtPayment": {
+      "title": "DebtPayment",
+      "description": "Individual repayment installment on a debt record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "debtId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "amountMinor": { "type": "number" },
+        "currency": { "type": "string", "enum": ["USD", "KHR"] },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "note": { "type": "string", "minLength": 0, "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "debtId", "amountMinor", "currency", "date", "note", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile and settings."
+    },
+    "/users/{userId}/accounts/{accountId}": {
+      "schema": { "$ref": "#/entities/FinancialAccount" },
+      "description": "Owner-only accounts."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Owner-only unified ledger transactions."
+    },
+    "/users/{userId}/monthly_budgets/{budgetId}": {
+      "schema": { "$ref": "#/entities/MonthlyBudget" },
+      "description": "Owner-only monthly budgets."
+    },
+    "/users/{userId}/savings_goals/{goalId}": {
+      "schema": { "$ref": "#/entities/SavingsGoal" },
+      "description": "Owner-only savings and emergency fund goals."
+    },
+    "/users/{userId}/trips/{tripId}": {
+      "schema": { "$ref": "#/entities/Trip" },
+      "description": "Owner-only travel & entertainment plans."
+    },
+    "/users/{userId}/bills/{billId}": {
+      "schema": { "$ref": "#/entities/RecurringBill" },
+      "description": "Owner-only recurring utility and subscription bills."
+    },
+    "/users/{userId}/debts/{debtId}": {
+      "schema": { "$ref": "#/entities/DebtRecord" },
+      "description": "Owner-only debt ledger."
+    },
+    "/users/{userId}/debts/{debtId}/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/DebtPayment" },
+      "description": "Owner-only debt repayment history."
+    }
+  }
+}

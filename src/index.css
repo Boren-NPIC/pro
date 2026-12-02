@@ -1,0 +1,75 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Khmer OS Siemreap', 'Khmer OS SiemReap', 'Siemreap', 'Noto Sans Khmer', sans-serif;
+    --font-sans: 'Khmer OS Siemreap', 'Khmer OS SiemReap', 'Siemreap', 'Noto Sans Khmer', sans-serif;
+    --font-mono: 'JetBrains Mono', 'Khmer OS Siemreap', 'Siemreap', ui-monospace, monospace;
+  }
+
+  html,
+  body {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  html,
+  body,
+  input,
+  select,
+  textarea,
+  button {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono,
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.pt-safe-header {
+  padding-top: max(0.625rem, env(safe-area-inset-top, 0px));
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+}
+
+.modal-sheet-scroll {
+  max-height: 90vh;
+  max-height: 92dvh;
+}
+
+@media print {
+  aside,
+  header,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+}

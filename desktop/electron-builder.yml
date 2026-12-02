@@ -1,0 +1,30 @@
+appId: com.borina.personalfinancepro
+productName: BORINA PERSONAL FINANCE PRO
+copyright: Copyright © 2026 BORINA PERSONAL FINANCE PRO
+directories:
+  output: release
+  buildResources: build
+files:
+  - main.cjs
+  - preload.cjs
+  - web-dist/**/*
+  - build/icon.ico
+  - build/icon.png
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  artifactName: BorinaPersonalFinancePro-Setup-${version}-x64.exe
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: BORINA PERSONAL FINANCE PRO
+  uninstallDisplayName: BORINA PERSONAL FINANCE PRO
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  deleteAppDataOnUninstall: false

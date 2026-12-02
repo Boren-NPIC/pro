@@ -1,0 +1,21 @@
+{
+  "name": "borina-personal-finance-pro-desktop",
+  "productName": "BORINA PERSONAL FINANCE PRO",
+  "version": "1.0.0",
+  "description": "BORINA PERSONAL FINANCE PRO Windows Desktop Application",
+  "main": "main.cjs",
+  "author": "Borina",
+  "license": "Apache-2.0",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "node ./scripts/prepare-web.cjs && electron-builder --win nsis --x64",
+    "pack:win": "node ./scripts/prepare-web.cjs && electron-builder --win --dir"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  }
+}
